@@ -1,0 +1,483 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#e8f4fd;min-height:100vh;color:#1a3a52}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+.hero{background:#c5e3f7;padding:0;border-bottom:1px solid #9cc5e8;text-align:center;position:relative}
+.hero-foto{width:100%;max-height:280px;object-fit:contain;display:block;background:#c5e3f7;padding:1rem 0}
+.hero-foto-placeholder{height:180px;background:#b0d4eb;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;cursor:pointer;border-bottom:1px dashed #7ba8d1}
+.hero-foto-placeholder span{font-size:.85rem;color:#336699}
+.hero-inner{padding:1.2rem 1rem .8rem;background:#c5e3f7}
+.hero-inner h1{font-family:'Playfair Display',serif;font-size:1.8rem;color:#0052a3;margin-bottom:.3rem}
+.hero-inner p{color:#2d5a8c;font-size:.88rem;font-weight:300;white-space:pre-line}
+.premio-banner{background:#e3f2fd;border-top:1px solid #64b5f6;border-bottom:1px solid #64b5f6;padding:.7rem 1rem;text-align:center}
+.premio-banner .premio-valor{font-size:1.4rem;font-weight:700;color:#0052a3;font-family:'Playfair Display',serif}
+.premio-banner small{color:#1565c0;font-size:.78rem;display:block}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:.8rem;background:#e8f4fd;border-bottom:1px solid #9cc5e8}
+.badge{display:flex;align-items:center;gap:.35rem;padding:.28rem .65rem;border-radius:20px;font-size:.75rem;font-weight:500}
+.badge-p{background:#a5d6a7;color:#1b5e20}
+.badge-m{background:#64b5f6;color:#0d47a1}
+.badge-g{background:#9fa8da;color:#3f51b5}
+.badge-pix{background:#fff9c4;color:#f57f17}
+.badge-res{background:#ffcdd2;color:#b71c1c}
+.badge-conf{background:#a5d6a7;color:#1b5e20}
+.badge-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+.badge-sb{background:#e0bee7;color:#6a1b9a}
+.badge-co{background:#b3e5fc;color:#0277bd}
+.info-bar{text-align:center;padding:.55rem;background:#fff;border-bottom:1px solid #9cc5e8;font-size:.8rem;color:#2d5a8c}
+.grid-wrap{padding:.8rem;max-width:720px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.num{aspect-ratio:1;border-radius:6px;border:1.5px solid #90caf9;background:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:500;cursor:pointer;transition:transform .12s;user-select:none;flex-direction:column;text-align:center;padding:2px}
+.num:hover:not(.reservado):not(.confirmado){border-color:#1976d2;transform:scale(1.1);z-index:2;position:relative}
+.num.sel{border-color:#0052a3;background:#bbdefb;color:#0052a3}
+.num.reservado{background:#ffcdd2;color:#aaa;border-color:#ef9a9a;cursor:not-allowed}
+.num.confirmado{background:#a5d6a7;color:#aaa;border-color:#81c784;cursor:not-allowed}
+.num.size-p{color:#1b5e20}
+.num.size-m{color:#0d47a1}
+.num.size-g{color:#3f51b5}
+.num.size-sb{color:#6a1b9a}
+.num.size-co{color:#0277bd}
+.num.size-po{color:#c62828}
+.num-numero{font-weight:600;font-size:.7rem}
+.num-presente{font-size:.55rem;line-height:1;margin-top:1px}
+.panel{max-width:720px;margin:0 auto;padding:0 .8rem 2rem}
+.card{background:#fff;border:1px solid #90caf9;border-radius:14px;padding:1.1rem;margin-bottom:.9rem}
+.card h2{font-family:'Playfair Display',serif;font-size:1.05rem;color:#0052a3;margin-bottom:.7rem}
+label{display:block;font-size:.8rem;color:#2d5a8c;margin-bottom:.2rem;margin-top:.65rem}
+input,select,textarea{width:100%;padding:.45rem .7rem;border:1px solid #90caf9;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.88rem;background:#f0f8ff;color:#1a3a52}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#0052a3}
+.btn{width:100%;padding:.65rem;border-radius:10px;border:none;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;margin-top:.8rem;transition:opacity .15s}
+.btn-primary{background:#0052a3;color:#fff}
+.btn-primary:hover{opacity:.85}
+.btn-secondary{background:#90caf9;color:#0052a3}
+.btn-secondary:hover{opacity:.8}
+.msg{text-align:center;font-size:.82rem;margin-top:.45rem;padding:.4rem;border-radius:8px}
+.msg.ok{background:#a5d6a7;color:#1b5e20}
+.msg.err{background:#ffcdd2;color:#b71c1c}
+.tabs{display:flex;gap:.4rem;margin-bottom:.8rem}
+.tab{flex:1;padding:.45rem;text-align:center;border:1px solid #90caf9;border-radius:8px;cursor:pointer;font-size:.82rem;background:#f0f8ff;color:#2d5a8c}
+.tab.active{background:#0052a3;color:#fff;border-color:#0052a3}
+.admin-item{padding:.65rem;border:1px solid #90caf9;border-radius:8px;margin-bottom:.45rem;font-size:.82rem}
+.row{display:flex;gap:.4rem;align-items:center;justify-content:flex-start;margin-top:.35rem;flex-wrap:wrap}
+.btn-sm{padding:.28rem .6rem;border-radius:6px;border:none;font-size:.75rem;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-ok{background:#a5d6a7;color:#1b5e20}
+.btn-del{background:#ffcdd2;color:#b71c1c}
+.pix-box{background:#f0f8ff;border:1px dashed #1976d2;border-radius:10px;padding:.9rem;text-align:center;margin-top:.6rem}
+.pix-box .pix-key{font-size:.95rem;font-weight:500;color:#0052a3;margin:.2rem 0}
+.num-list{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
+.num-chip{padding:.2rem .45rem;border-radius:5px;font-size:.75rem;font-weight:500;background:#bbdefb;color:#0052a3}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:.7rem;text-align:center}
+.stat{padding:.5rem;background:#f0f8ff;border-radius:8px;border:1px solid #90caf9}
+.stat .n{font-size:1.2rem;font-weight:700;color:#0052a3}
+.stat .l{font-size:.68rem;color:#2d5a8c}
+.whats-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#25d366;color:#fff;border-radius:10px;padding:.55rem;text-decoration:none;font-size:.88rem;font-weight:500;margin-top:.5rem}
+.upload-zone{border:2px dashed #64b5f6;border-radius:10px;padding:1rem;text-align:center;cursor:pointer;background:#f0f8ff;margin-top:.4rem}
+.upload-zone:hover{background:#e3f2fd}
+.upload-zone span{font-size:.82rem;color:#336699}
+.preview-img{width:100%;max-height:160px;object-fit:contain;border-radius:8px;margin-top:.5rem;display:none;background:#f5f5f5;padding:.3rem}
+.range-info{background:#f0f8ff;border:1px solid #90caf9;border-radius:8px;padding:.5rem .7rem;font-size:.78rem;color:#2d5a8c;margin-top:.4rem}
+.range-info span{color:#0052a3;font-weight:500}
+</style>
+
+<div class="hero" id="hero-section">
+  <div id="foto-placeholder" class="hero-foto-placeholder" onclick="document.getElementById('inp-foto-hidden').click()">
+    <span style="font-size:1.8rem">🚀</span>
+    <span>Toque para adicionar foto</span>
+    <span style="font-size:.72rem;color:#0052a3">Configure no painel Admin</span>
+  </div>
+  <img id="hero-foto-img" class="hero-foto" style="display:none" src="" alt="Arte do Álvaro">
+  <div class="hero-inner">
+    <h1 id="hero-title">Chá Rifa do Álvaro 🚀</h1>
+    <p id="hero-msg">Ajude a receber nosso bebê com presentes!</p>
+  </div>
+</div>
+
+<div class="premio-banner">
+  <small>🏆 Prêmio sorteado entre todos os números confirmados</small>
+  <div class="premio-valor" id="premio-show">R$ 150,00</div>
+  <small id="premio-desc-show">em dinheiro para o ganhador!</small>
+</div>
+
+<div class="legend">
+  <span class="badge badge-p"><span class="badge-dot" style="background:#1b5e20"></span>1–30 · Fralda P</span>
+  <span class="badge badge-m"><span class="badge-dot" style="background:#0d47a1"></span>31–60 · Fralda M</span>
+  <span class="badge badge-g"><span class="badge-dot" style="background:#3f51b5"></span>61–100 · Fralda G</span>
+  <span class="badge badge-sb"><span class="badge-dot" style="background:#6a1b9a"></span>101–145 · Sabonete</span>
+  <span class="badge badge-co"><span class="badge-dot" style="background:#0277bd"></span>146–190 · Lenço</span>
+  <span class="badge" style="background:#f8bbd0;color:#c62828"><span class="badge-dot" style="background:#c62828"></span>191–200 · Pomada</span>
+  <span class="badge badge-pix"><span class="badge-dot" style="background:#f57f17"></span>Qualquer: R$15 Pix</span>
+  <span class="badge badge-res"><span class="badge-dot" style="background:#b71c1c"></span>Reservado</span>
+  <span class="badge badge-conf"><span class="badge-dot" style="background:#1b5e20"></span>Confirmado</span>
+</div>
+
+<div class="info-bar" id="info-bar">Carregando...</div>
+
+<div class="grid-wrap">
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="panel">
+  <div class="tabs">
+    <div class="tab active" onclick="setTab('guest')">Reservar número</div>
+    <div class="tab" onclick="setTab('admin')">🔐 Admin</div>
+  </div>
+
+  <div id="tab-guest">
+    <div class="card">
+      <h2>Reserve seus números</h2>
+      <p style="font-size:.82rem;color:#2d5a8c">Clique nos números disponíveis acima, depois preencha seus dados.</p>
+      <div class="num-list" id="sel-list"><span style="font-size:.8rem;color:#5a7a9c">Nenhum número selecionado</span></div>
+      <label>Seu nome *</label>
+      <input id="inp-nome" type="text" placeholder="Nome completo">
+      <label>WhatsApp *</label>
+      <input id="inp-fone" type="tel" placeholder="(XX) 9XXXX-XXXX">
+      <label>Forma de pagamento</label>
+      <select id="inp-pag">
+        <option value="fralda">Presente (conforme o número)</option>
+        <option value="pix">Pix R$15 por número</option>
+      </select>
+      <div class="pix-box" id="pix-info" style="display:none">
+        <small style="color:#0052a3">Chave Pix:</small>
+        <div class="pix-key" id="pix-key-show">—</div>
+        <small style="color:#0052a3">Bruno Bispo (C6 Bank)</small>
+        <small style="display:block;margin-top:.3rem;color:#2d5a8c">Envie o comprovante pelo WhatsApp após reservar</small>
+      </div>
+      <button class="btn btn-primary" onclick="reservar()">Reservar números selecionados</button>
+      <div class="msg" id="msg-guest" style="display:none"></div>
+    </div>
+  </div>
+
+  <div id="tab-admin" style="display:none">
+    <div id="admin-locked">
+      <div class="card">
+        <h2>Acesso admin</h2>
+        <label>Senha</label>
+        <input id="inp-senha" type="password" placeholder="Digite a senha">
+        <button class="btn btn-secondary" onclick="loginAdmin()">Entrar</button>
+        <div class="msg err" id="msg-admin-err" style="display:none">Senha incorreta</div>
+      </div>
+    </div>
+    <div id="admin-panel" style="display:none">
+
+      <div class="card">
+        <h2>🎨 Convite personalizado</h2>
+        <label>Foto/Arte do convite</label>
+        <div class="upload-zone" onclick="document.getElementById('inp-foto-upload').click()">
+          <span>📸 Clique para escolher uma foto/arte</span>
+          <img id="preview-foto" class="preview-img" src="" alt="preview">
+        </div>
+        <input type="file" id="inp-foto-upload" accept="image/*" style="display:none" onchange="onFotoUpload(this)">
+        <input type="file" id="inp-foto-hidden" accept="image/*" style="display:none" onchange="onFotoUpload(this)">
+        <label>Título do convite</label>
+        <input id="cfg-titulo" type="text" placeholder="Ex: Chá Rifa do Álvaro 🚀">
+        <label>Mensagem de boas-vindas</label>
+        <textarea id="cfg-msg-boas" placeholder="Ex: Olá! Estou esperando meu bebê e conto com você! Escolha um número e venha fazer parte desse momento especial. 💕"></textarea>
+        <label>Descrição do prêmio</label>
+        <input id="cfg-premio-desc" type="text" placeholder="Ex: em dinheiro para o ganhador!">
+        <label>Valor do prêmio (R$)</label>
+        <input id="cfg-premio-valor" type="number" placeholder="150">
+      </div>
+
+      <div class="card">
+        <h2>⚙️ Configurações</h2>
+        <label>Chave Pix</label>
+        <input id="cfg-pix" type="text" placeholder="CPF, e-mail ou telefone Pix" value="418.959.668-09">
+        <label>Nome titular Pix</label>
+        <input id="cfg-pix-nome" type="text" placeholder="Bruno Bispo" value="Bruno Bispo">
+        <label>Mensagem ao compartilhar link (WhatsApp)</label>
+        <input id="cfg-msg-link" type="text" placeholder="Participe do meu chá rifa!">
+        <label>Nova senha admin (deixe vazio para não alterar)</label>
+        <input id="cfg-senha" type="text" placeholder="Nova senha">
+        <div class="range-info" style="margin-top:.6rem">
+          <div style="margin-bottom:.3rem;font-weight:500;color:#1a3a52">Faixas de presentes (200 números):</div>
+          1–30 → <span>Fralda P</span><br>
+          31–60 → <span>Fralda M</span><br>
+          61–100 → <span>Fralda G</span><br>
+          101–145 → <span>Sabonete Líquido Bebê</span><br>
+          146–190 → <span>Lenço Umedecido</span><br>
+          191–200 → <span>Pomada para Assadura</span>
+        </div>
+        <button class="btn btn-primary" onclick="salvarConfig()">Salvar tudo</button>
+        <div class="msg" id="msg-cfg" style="display:none"></div>
+      </div>
+
+      <div class="card">
+        <h2>📲 Compartilhar</h2>
+        <p style="font-size:.8rem;color:#2d5a8c;margin-bottom:.5rem">Copie e envie pelo WhatsApp:</p>
+        <div style="background:#f0f8ff;border:1px solid #90caf9;border-radius:8px;padding:.5rem;font-size:.78rem;word-break:break-all;color:#1a3a52" id="link-show"></div>
+        <button class="btn btn-secondary" onclick="copiarLink()">Copiar link</button>
+        <a id="whats-link" class="whats-btn" href="#" target="_blank">📲 Enviar pelo WhatsApp</a>
+      </div>
+
+      <div class="card">
+        <h2>📊 Resumo</h2>
+        <div class="stats">
+          <div class="stat"><div class="n" id="st-liv">0</div><div class="l">Livres</div></div>
+          <div class="stat"><div class="n" id="st-res">0</div><div class="l">Reservados</div></div>
+          <div class="stat"><div class="n" id="st-conf">0</div><div class="l">Confirmados</div></div>
+          <div class="stat"><div class="n" id="st-rec">R$0</div><div class="l">Arrecadado</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📋 Reservas</h2>
+        <div id="lista-reservas"><p style="color:#5a7a9c;font-size:.82rem">Nenhuma reserva ainda.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SK = 'cha_rifa_alvaro';
+const CK = 'cha_rifa_cfg_alvaro';
+const EXPIRY = 24*60*60*1000;
+const PIX_VAL = 15;
+const TOTAL = 200;
+
+let state = {numeros:{}, reservas:[]};
+let cfg = {
+  senha:'bebe2025', 
+  pix:'418.959.668-09', 
+  pixNome:'Bruno Bispo',
+  titulo:'Chá Rifa do Álvaro 🚀', 
+  msgBoas:'Ajude a receber nosso bebê com presentes!', 
+  premioValor:150, 
+  premioDesc:'em dinheiro para o ganhador!', 
+  msgLink:'Participe do meu chá rifa do Álvaro!', 
+  fotoBase64:''
+};
+let selected = [];
+let adminLogado = false;
+let tick;
+
+function getPresent(n){
+  if(n<=30) return {tipo:'Fralda P',tipoCompleto:'Fralda P',class:'size-p',abrev:'Fralda P'};
+  if(n<=60) return {tipo:'Fralda M',tipoCompleto:'Fralda M',class:'size-m',abrev:'Fralda M'};
+  if(n<=100) return {tipo:'Fralda G',tipoCompleto:'Fralda G',class:'size-g',abrev:'Fralda G'};
+  if(n<=145) return {tipo:'Sabonete',tipoCompleto:'Sabonete Líquido Bebê',class:'size-sb',abrev:'Sabonete'};
+  if(n<=190) return {tipo:'Lenço',tipoCompleto:'Lenço Umedecido',class:'size-co',abrev:'Lenço'};
+  return {tipo:'Pomada',tipoCompleto:'Pomada para Assadura',class:'size-po',abrev:'Pomada'};
+}
+
+async function loadState(){
+  try{ const r=await window.storage.get(SK,true); if(r&&r.value) state=JSON.parse(r.value); }catch(e){}
+  try{ const c=await window.storage.get(CK,true); if(c&&c.value) cfg={...cfg,...JSON.parse(c.value)}; }catch(e){}
+  checkExpired();
+  renderHero();
+  renderGrid();
+  updateInfoBar();
+  if(tick) clearInterval(tick);
+  tick=setInterval(()=>{checkExpired();renderGrid();updateInfoBar();},30000);
+}
+async function saveState(){ await window.storage.set(SK,JSON.stringify(state),true); }
+async function saveCfg(){ await window.storage.set(CK,JSON.stringify(cfg),true); }
+
+function checkExpired(){
+  let ch=false; const now=Date.now();
+  (state.reservas||[]).forEach(r=>{
+    if(r.status==='reservado'&&(now-r.ts)>EXPIRY){ r.status='expirado'; r.nums.forEach(n=>{if(state.numeros[n]==='reservado') state.numeros[n]='livre';}); ch=true; }
+  });
+  if(ch) saveState();
+}
+
+function renderHero(){
+  document.getElementById('hero-title').textContent = cfg.titulo||'Chá Rifa do Álvaro 🚀';
+  document.getElementById('hero-msg').textContent = cfg.msgBoas||'';
+  document.getElementById('premio-show').textContent = 'R$ '+(cfg.premioValor||150).toLocaleString('pt-BR',{minimumFractionDigits:2});
+  document.getElementById('premio-desc-show').textContent = cfg.premioDesc||'em dinheiro para o ganhador!';
+  const img = document.getElementById('hero-foto-img');
+  const ph = document.getElementById('foto-placeholder');
+  if(cfg.fotoBase64){ img.src=cfg.fotoBase64; img.style.display='block'; ph.style.display='none'; }
+  else { img.style.display='none'; ph.style.display='flex'; }
+  document.getElementById('pix-key-show').textContent = cfg.pix||'—';
+  updateLinkDisplay();
+}
+
+function renderGrid(){
+  const g=document.getElementById('grid'); g.innerHTML='';
+  for(let i=1;i<=TOTAL;i++){
+    const st=state.numeros[i]||'livre';
+    const p=getPresent(i);
+    const d=document.createElement('div');
+    d.className='num '+p.class;
+    d.title=p.tipoCompleto;
+    d.innerHTML=`<div class="num-numero">${i}</div><div class="num-presente">${p.abrev}</div>`;
+    if(st==='reservado'){ d.classList.add('reservado'); }
+    else if(st==='confirmado'){ d.classList.add('confirmado'); }
+    else if(selected.includes(i)){ d.classList.add('sel'); d.onclick=()=>toggleNum(i); }
+    else { d.onclick=()=>toggleNum(i); }
+    g.appendChild(d);
+  }
+}
+
+function toggleNum(n){
+  if((state.numeros[n]||'livre')!=='livre') return;
+  const idx=selected.indexOf(n);
+  if(idx>=0) selected.splice(idx,1); else selected.push(n);
+  renderSelList(); renderGrid();
+}
+function renderSelList(){
+  const el=document.getElementById('sel-list');
+  if(!selected.length){ el.innerHTML='<span style="font-size:.8rem;color:#5a7a9c">Nenhum número selecionado</span>'; return; }
+  el.innerHTML=selected.sort((a,b)=>a-b).map(n=>{const p=getPresent(n); return `<span class="num-chip">#${n} · ${p.tipoCompleto}</span>`;}).join('');
+}
+
+function updateInfoBar(){
+  const vals=Object.values(state.numeros||{});
+  const res=vals.filter(v=>v==='reservado').length;
+  const conf=vals.filter(v=>v==='confirmado').length;
+  document.getElementById('info-bar').textContent=`${TOTAL-res-conf} disponíveis · ${res} reservados · ${conf} confirmados de ${TOTAL}`;
+}
+
+async function reservar(){
+  const nome=document.getElementById('inp-nome').value.trim();
+  const fone=document.getElementById('inp-fone').value.trim();
+  const pag=document.getElementById('inp-pag').value;
+  const msg=document.getElementById('msg-guest');
+  if(!selected.length){ showMsg(msg,'err','Selecione pelo menos um número no grid acima.'); return; }
+  if(!nome){ showMsg(msg,'err','Informe seu nome.'); return; }
+  if(!fone){ showMsg(msg,'err','Informe seu WhatsApp.'); return; }
+  await loadState();
+  const conf=selected.filter(n=>(state.numeros[n]||'livre')!=='livre');
+  if(conf.length){ showMsg(msg,'err','Número(s) '+conf.join(', ')+' foram reservados agora. Escolha outros.'); selected=selected.filter(n=>!conf.includes(n)); renderGrid(); renderSelList(); return; }
+  selected.forEach(n=>state.numeros[n]='reservado');
+  state.reservas=state.reservas||[];
+  state.reservas.push({id:Date.now(),nome,fone,nums:selected.slice(),pag,status:'reservado',ts:Date.now()});
+  await saveState();
+  const ns=selected.map(n=>`#${n}`).join(', ');
+  const presents=selected.map(n=>getPresent(n).tipoCompleto).filter((v,i,a)=>a.indexOf(v)===i).join(' ou ');
+  const pixInfo=pag==='pix'?`\n\nChave Pix: *${cfg.pix||'(não configurada)'}*\nTitular: *${cfg.pixNome||''}*\nValor: *R$${selected.length*PIX_VAL},00*`:'';
+  const pagStr=pag==='pix'?`Envie o comprovante Pix (R$${selected.length*PIX_VAL}) para confirmar!${pixInfo}`:`Presente(s): *${presents}*\nPor favor, entregue para confirmar!`;
+  const waMsg=`Olá ${nome}! 🚀\nVocê reservou ${ns} do ${cfg.titulo||'Chá Rifa do Álvaro'}!\n\n${pagStr}\n\nVocê tem *24 horas* para confirmar. Obrigada! 💕`;
+  showMsg(msg,'ok','Reservado! 🎉 Abrindo WhatsApp...');
+  selected=[]; renderGrid(); renderSelList(); updateInfoBar();
+  setTimeout(()=>window.open(`https://wa.me/55${fone.replace(/\D/g,'')}?text=${encodeURIComponent(waMsg)}`,'_blank'),700);
+}
+
+function setTab(t){
+  document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',(t==='guest'&&i===0)||(t==='admin'&&i===1)));
+  document.getElementById('tab-guest').style.display=t==='guest'?'block':'none';
+  document.getElementById('tab-admin').style.display=t==='admin'?'block':'none';
+}
+
+function loginAdmin(){
+  if(document.getElementById('inp-senha').value===cfg.senha){
+    adminLogado=true;
+    document.getElementById('admin-locked').style.display='none';
+    document.getElementById('admin-panel').style.display='block';
+    loadCfgInputs(); updateAdminPanel();
+  } else { document.getElementById('msg-admin-err').style.display='block'; }
+}
+
+function loadCfgInputs(){
+  document.getElementById('cfg-pix').value=cfg.pix||'';
+  document.getElementById('cfg-pix-nome').value=cfg.pixNome||'';
+  document.getElementById('cfg-titulo').value=cfg.titulo||'';
+  document.getElementById('cfg-msg-boas').value=cfg.msgBoas||'';
+  document.getElementById('cfg-premio-valor').value=cfg.premioValor||150;
+  document.getElementById('cfg-premio-desc').value=cfg.premioDesc||'';
+  document.getElementById('cfg-msg-link').value=cfg.msgLink||'';
+  if(cfg.fotoBase64){ const p=document.getElementById('preview-foto'); p.src=cfg.fotoBase64; p.style.display='block'; }
+  updateLinkDisplay();
+}
+
+function onFotoUpload(input){
+  const file=input.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=function(e){
+    cfg.fotoBase64=e.target.result;
+    const p=document.getElementById('preview-foto'); p.src=cfg.fotoBase64; p.style.display='block';
+    renderHero();
+    saveCfg();
+  };
+  r.readAsDataURL(file);
+}
+
+function updateLinkDisplay(){
+  const url=window.location.href.split('?')[0];
+  const el=document.getElementById('link-show'); if(el) el.textContent=url;
+  const msg=cfg.msgLink||'Participe do meu chá rifa!';
+  const wl=document.getElementById('whats-link');
+  if(wl) wl.href=`https://wa.me/?text=${encodeURIComponent(msg+'\n\n'+url)}`;
+}
+function copiarLink(){
+  const url=window.location.href.split('?')[0];
+  navigator.clipboard.writeText(url).then(()=>alert('Link copiado! 📋')).catch(()=>alert(url));
+}
+
+async function salvarConfig(){
+  const ns=document.getElementById('cfg-senha').value.trim();
+  if(ns) cfg.senha=ns;
+  cfg.pix=document.getElementById('cfg-pix').value.trim()||'418.959.668-09';
+  cfg.pixNome=document.getElementById('cfg-pix-nome').value.trim()||'Bruno Bispo';
+  cfg.titulo=document.getElementById('cfg-titulo').value.trim()||'Chá Rifa do Álvaro 🚀';
+  cfg.msgBoas=document.getElementById('cfg-msg-boas').value.trim();
+  cfg.premioValor=parseFloat(document.getElementById('cfg-premio-valor').value)||150;
+  cfg.premioDesc=document.getElementById('cfg-premio-desc').value.trim()||'em dinheiro para o ganhador!';
+  cfg.msgLink=document.getElementById('cfg-msg-link').value.trim()||'Participe do meu chá rifa do Álvaro!';
+  await saveCfg();
+  renderHero(); updateInfoBar();
+  showMsg(document.getElementById('msg-cfg'),'ok','Salvo com sucesso! ✓');
+}
+
+function updateAdminPanel(){
+  if(!adminLogado) return;
+  const reservas=(state.reservas||[]).filter(r=>r.status!=='expirado');
+  const vals=Object.values(state.numeros||{});
+  const resN=vals.filter(v=>v==='reservado').length;
+  const confN=vals.filter(v=>v==='confirmado').length;
+  document.getElementById('st-liv').textContent=TOTAL-resN-confN;
+  document.getElementById('st-res').textContent=resN;
+  document.getElementById('st-conf').textContent=confN;
+  const pixConf=reservas.filter(r=>r.status==='confirmado'&&r.pag==='pix').reduce((s,r)=>s+(r.nums.length*PIX_VAL),0);
+  document.getElementById('st-rec').textContent='R$'+pixConf;
+  const lista=document.getElementById('lista-reservas');
+  if(!reservas.length){ lista.innerHTML='<p style="color:#5a7a9c;font-size:.82rem">Nenhuma reserva ainda.</p>'; return; }
+  lista.innerHTML=reservas.sort((a,b)=>b.ts-a.ts).map(r=>{
+    const exp=r.status==='reservado'?Math.max(0,Math.round((EXPIRY-(Date.now()-r.ts))/60000)):null;
+    const expStr=exp!==null?` · expira em ${exp}min`:'';
+    const nums=(r.nums||[]).map(n=>{const p=getPresent(n); return `<span class="num-chip" style="background:#bbdefb;color:#0052a3">#${n}</span>`;}).join(' ');
+    const presents=r.nums.map(n=>getPresent(n).tipoCompleto).filter((v,i,a)=>a.indexOf(v)===i).join(' e ');
+    const pagStr=r.pag==='pix'?`Pix R$${r.nums.length*PIX_VAL}`:`${presents}`;
+    const sc=r.status==='confirmado'?'#1b5e20':r.status==='reservado'?'#f57f17':'#b71c1c';
+    const sb=r.status==='confirmado'?'#a5d6a7':r.status==='reservado'?'#fff3cd':'#ffcdd2';
+    const fone=(r.fone||'').replace(/\D/g,'');
+    const waMsgRes=encodeURIComponent(`Olá ${r.nome}! 🚀 Seu(s) número(s) ${r.nums.map(n=>`#${n}`).join(', ')} do ${cfg.titulo} ainda está(ão) pendente(s).\n\n${r.pag==='pix'?`Por favor envie o Pix de R$${r.nums.length*PIX_VAL} para: ${cfg.pix} (${cfg.pixNome})`:`Presente(s) para entregar: ${presents}`}\n\nSeu prazo de 24h está acabando! Confirme para garantir 💕`);
+    const waMsgConf=encodeURIComponent(`Olá ${r.nome}! Obrigada por confirmar sua participação no ${cfg.titulo}! 🎉💕 Boa sorte no sorteio!`);
+    const waTxt=r.status==='reservado'?waMsgRes:waMsgConf;
+    return `<div class="admin-item">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-bottom:4px">
+        <strong style="color:#1a3a52">${r.nome}</strong>
+        <span style="font-size:.72rem;font-weight:500;color:${sc};background:${sb};padding:2px 8px;border-radius:10px">${r.status}${expStr}</span>
+      </div>
+      <div style="font-size:.76rem;color:#2d5a8c">${r.fone} · ${pagStr}</div>
+      <div class="num-list" style="margin:.35rem 0">${nums}</div>
+      <div class="row">
+        ${r.status==='reservado'?`<button class="btn-sm btn-ok" onclick="confirmar(${r.id})">✓ Confirmar</button>`:''}
+        <a href="https://wa.me/55${fone}?text=${waTxt}" target="_blank" class="btn-sm" style="background:#e8f5e9;color:#1b5e20;text-decoration:none">📲 WhatsApp</a>
+        <button class="btn-sm btn-del" onclick="liberarReserva(${r.id})">Liberar</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function confirmar(id){
+  const r=(state.reservas||[]).find(x=>x.id===id); if(!r) return;
+  r.status='confirmado'; r.nums.forEach(n=>state.numeros[n]='confirmado');
+  await saveState(); renderGrid(); updateInfoBar(); updateAdminPanel();
+}
+async function liberarReserva(id){
+  const r=(state.reservas||[]).find(x=>x.id===id); if(!r) return;
+  r.status='expirado'; r.nums.forEach(n=>{if(state.numeros[n]!=='confirmado') state.numeros[n]='livre';});
+  await saveState(); renderGrid(); updateInfoBar(); updateAdminPanel();
+}
+
+function showMsg(el,type,text){ el.className='msg '+(type==='ok'?'ok':'err'); el.textContent=text; el.style.display='block'; setTimeout(()=>el.style.display='none',5000); }
+
+document.getElementById('inp-pag').addEventListener('change',function(){
+  document.getElementById('pix-info').style.display=this.value==='pix'?'block':'none';
+});
+
+loadState();
+</script>
